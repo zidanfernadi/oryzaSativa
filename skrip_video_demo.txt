@@ -1,0 +1,466 @@
+# ============================================================
+#  SKRIP VIDEO DEMONSTRASI – oryzaSativa
+#  Durasi target: ±7 menit
+#  Format: Narasi (suara) + Panduan layar (apa yang ditampilkan)
+# ============================================================
+#
+#  Cara pakai skrip ini:
+#  - Kolom NARASI  = yang diucapkan saat rekam video
+#  - Kolom LAYAR   = tampilan/aksi yang dilakukan di layar
+#  - [JEDA]        = beri jeda singkat sebelum lanjut
+#  - Rekam layar pakai OBS Studio, QuickTime, atau Loom
+#
+# ============================================================
+
+
+══════════════════════════════════════════════════════════════
+BAGIAN 1 — PEMBUKA
+Durasi: ±45 detik
+══════════════════════════════════════════════════════════════
+
+LAYAR:
+  Tampilkan desktop yang bersih, folder proyek terbuka di Finder/File Explorer.
+
+NARASI:
+  "Halo semuanya. Perkenalkan, nama saya [NAMA].
+   Di video ini saya akan mendemonstrasikan aplikasi yang saya buat
+   untuk tugas UAS Pemrograman Terstruktur semester tiga ini.
+
+   Aplikasinya bernama oryzaSativa — oryza sativa itu nama latin
+   tanaman padi — dan ini adalah sistem manajemen catatan musim tanam sawah.
+
+   Jadi intinya, aplikasi ini bisa dipakai untuk mencatat setiap musim tanam
+   di berbagai petak sawah, mulai dari proses tanam, biaya yang dikeluarkan,
+   sampai hasil panen dan pendapatannya.
+
+   Aplikasi ini dibuat dengan Python tiga, menggunakan Tkinter untuk tampilan
+   grafisnya, dan data disimpan secara permanen di file CSV.
+   Yuk langsung kita lihat."
+
+[JEDA]
+
+
+══════════════════════════════════════════════════════════════
+BAGIAN 2 — STRUKTUR PROYEK & CARA MENJALANKAN
+Durasi: ±45 detik
+══════════════════════════════════════════════════════════════
+
+LAYAR:
+  Buka terminal/command prompt. Tampilkan struktur folder proyek
+  dengan perintah:  ls -la  atau  tree (jika ada).
+
+NARASI:
+  "Ini struktur proyeknya. Semua kode dipisah ke dalam satu package
+   bernama sawah, yang di dalamnya ada lima modul terpisah:
+
+   - models.py    → berisi class Catatan, yaitu representasi satu baris data
+   - storage.py   → yang mengurus baca dan tulis file CSV
+   - validasi.py  → untuk memvalidasi semua input dari pengguna
+   - services.py  → ini yang paling inti, berisi logika pencarian,
+                    pengurutan, dan class PengelolaSawah
+   - ui.py        → tampilan Tkinter-nya
+
+   Terus ada main.py sebagai titik masuk, dan tes_sawah.py
+   untuk unit testing.
+
+   Cara jalannya cukup dengan perintah:
+   python3 main.py"
+
+LAYAR:
+  Ketik dan jalankan:  python3 main.py
+  Tunggu sampai window Tkinter terbuka.
+
+[JEDA]
+
+
+══════════════════════════════════════════════════════════════
+BAGIAN 3 — TAMPILAN UTAMA & PENJELASAN LAYOUT
+Durasi: ±60 detik
+══════════════════════════════════════════════════════════════
+
+LAYAR:
+  Window oryzaSativa sudah terbuka. Gerakkan mouse perlahan ke setiap
+  area sembari menjelaskan.
+
+NARASI:
+  "Ini tampilan utamanya. Saya jelaskan satu per satu layoutnya.
+
+   Di bagian paling atas ada header yang menampilkan nama aplikasi.
+
+   Di sebelah kiri ada tabel data utama. Tabel ini menampilkan semua
+   catatan musim tanam yang sudah ada. Kolom-kolomnya ada nomor,
+   nama petak, musim, tanaman, tanggal tanam, tanggal panen, status,
+   hasil panen, biaya, pendapatan, dan laba.
+
+   Di bagian bawah tabel ada baris ringkasan yang menampilkan total
+   biaya, pendapatan, dan laba dari data yang sedang ditampilkan.
+
+   Di sebelah kanan atas ada form untuk menambah catatan baru.
+   Dan di kanan bawah ada panel detail yang akan muncul kalau kita
+   klik salah satu baris di tabel.
+
+   Di paling bawah ada status bar yang menampilkan berapa banyak
+   data yang sedang ditampilkan.
+
+   Tampilannya sengaja saya bikin satu halaman supaya semua fungsi
+   bisa diakses langsung tanpa perlu pindah-pindah halaman."
+
+[JEDA]
+
+
+══════════════════════════════════════════════════════════════
+BAGIAN 4 — FITUR PENCARIAN (LINEAR SEARCH)
+Durasi: ±60 detik
+══════════════════════════════════════════════════════════════
+
+LAYAR:
+  Zoom in atau sorot area toolbar pencarian di atas tabel.
+
+NARASI:
+  "Sekarang kita coba fitur pencarian. Algoritma yang dipakai di sini
+   adalah Linear Search, yang ada di file services.py.
+
+   Cara kerjanya: setiap catatan diperiksa satu per satu dari awal sampai akhir.
+   Kalau kata kunci yang dicari ditemukan di salah satu dari field
+   ID, nama petak, tanaman, musim, atau status — catatan itu akan masuk
+   ke hasil pencarian.
+
+   Pencarian di sini juga real-time, artinya tabel langsung berubah
+   saat saya mengetik, tanpa perlu tekan tombol cari."
+
+LAYAR:
+  Klik kotak pencarian "🔍 Cari:", lalu ketik perlahan: "jagung"
+  Perhatikan tabel berubah real-time, hanya menampilkan baris dengan tanaman Jagung.
+
+NARASI:
+  "Lihat, begitu saya ketik 'jagung', tabel langsung menyaring dan hanya
+   menampilkan catatan yang ada kata jagungnya.
+   Baris ringkasan di bawah juga ikut diperbarui."
+
+LAYAR:
+  Hapus isi pencarian. Ketik "panen" — tabel menampilkan semua catatan berstatus Panen.
+
+NARASI:
+  "Saya bisa juga mencari berdasarkan status. Ketik 'panen', dan tabel hanya
+   menampilkan catatan yang sudah dipanen.
+   
+   Sekarang saya reset dulu."
+
+LAYAR:
+  Klik tombol "⟳ Reset" untuk menghapus semua filter.
+
+[JEDA]
+
+
+══════════════════════════════════════════════════════════════
+BAGIAN 5 — FITUR PENGURUTAN (INSERTION SORT)
+Durasi: ±60 detik
+══════════════════════════════════════════════════════════════
+
+LAYAR:
+  Sorot area header kolom tabel.
+
+NARASI:
+  "Berikutnya, fitur pengurutan. Algoritma yang dipakai adalah Insertion Sort,
+   yang juga ada di services.py.
+
+   Insertion Sort bekerja seperti menyusun kartu: ambil satu kartu,
+   lalu sisipkan ke posisi yang tepat di antara kartu yang sudah tersusun.
+   Prosesnya berulang sampai semua data terurut.
+
+   Di aplikasi ini, pengurutan bisa dilakukan di kolom mana saja
+   hanya dengan klik header kolom.
+   Klik sekali untuk urutan menaik, klik lagi untuk urutan menurun."
+
+LAYAR:
+  Klik header kolom "Luas (m²)" — perhatikan tanda panah ▲ muncul dan
+  tabel terurut dari luas terkecil ke terbesar.
+
+NARASI:
+  "Saya klik kolom 'Luas', tabel langsung terurut dari yang terkecil.
+   Ada tanda panah ▲ di header menunjukkan arah urutannya."
+
+LAYAR:
+  Klik lagi header "Luas (m²)" — tanda ▲ berubah jadi ▼, urutan terbalik.
+
+NARASI:
+  "Klik lagi, urutan dibalik jadi dari yang terbesar. Tanda panahnya juga berubah."
+
+LAYAR:
+  Klik header "Laba/Rugi" — tabel terurut berdasarkan laba.
+
+NARASI:
+  "Ini bisa dilakukan di kolom mana saja, termasuk laba. Jadi kalau mau tahu
+   petak mana yang paling untung atau paling rugi, tinggal klik saja.
+   
+   Saya reset lagi ke urutan default berdasarkan nomor ID."
+
+LAYAR:
+  Klik header "No" untuk kembali ke urutan ID.
+
+[JEDA]
+
+
+══════════════════════════════════════════════════════════════
+BAGIAN 6 — FILTER MUSIM & STATUS
+Durasi: ±30 detik
+══════════════════════════════════════════════════════════════
+
+LAYAR:
+  Sorot area dropdown Musim dan Status di toolbar.
+
+NARASI:
+  "Selain pencarian teks, ada juga filter berdasarkan musim dan status.
+   Ini menggunakan fitur filter_data dengan **kwargs di services.py,
+   jadi bisa dikombinasikan secara fleksibel."
+
+LAYAR:
+  Klik dropdown Musim, pilih "2026-MT1" — tabel hanya menampilkan musim itu.
+
+NARASI:
+  "Saya filter musim 2026-MT1, tabel langsung menyaring. Bisa juga
+   dikombinasikan dengan filter status."
+
+LAYAR:
+  Klik dropdown Status, pilih "Panen" — tabel makin menyempit.
+
+NARASI:
+  "Nah sekarang hanya tampil catatan musim 2026-MT1 yang sudah dipanen."
+
+LAYAR:
+  Klik "⟳ Reset" untuk menghapus semua filter.
+
+[JEDA]
+
+
+══════════════════════════════════════════════════════════════
+BAGIAN 7 — TAMBAH CATATAN BARU
+Durasi: ±60 detik
+══════════════════════════════════════════════════════════════
+
+LAYAR:
+  Sorot panel form di kanan atas.
+
+NARASI:
+  "Sekarang kita coba tambah catatan baru. Formulirnya ada di panel
+   kanan atas. Saya isi datanya."
+
+LAYAR:
+  Isi form satu per satu secara perlahan:
+  - Nama Petak: "Petak Timur Laut"
+  - Luas: 2200
+  - Tahun: 2026 (sudah terisi)
+  - Masa Tanam: MT3 (pilih dari dropdown)
+  - Tanaman: Padi
+  - Tgl Tanam: 2026-11-30 (sudah terisi hari ini)
+  - Biaya Awal: 3000000
+
+NARASI:
+  "Nama petaknya Petak Timur Laut, luasnya 2200 meter persegi,
+   musimnya 2026-MT3, tanamannya Padi, biaya awalnya 3 juta rupiah."
+
+LAYAR:
+  Klik tombol "💾 Simpan Catatan" — muncul dialog "Berhasil".
+
+NARASI:
+  "Klik Simpan. Muncul notifikasi berhasil, dan tabel langsung diperbarui
+   dengan catatan baru di paling bawah."
+
+LAYAR:
+  Dialog ditutup, tabel sudah ada baris baru di bawah.
+
+NARASI:
+  "Data sudah tersimpan permanen di file CSV. Kalau aplikasi ditutup
+   dan dibuka lagi, data ini tetap ada."
+
+[JEDA]
+
+══════════════════════════════════════════════════════════════
+BAGIAN 7B — VALIDASI ERROR (BONUS)
+Durasi: ±20 detik
+══════════════════════════════════════════════════════════════
+
+LAYAR:
+  Coba isi Luas dengan angka negatif, misal "-100", klik Simpan.
+
+NARASI:
+  "Kalau saya masukkan luas yang negatif dan klik simpan, aplikasi
+   langsung menolak dengan pesan error. Validasi ini dilakukan
+   menggunakan raise ValueError di modul validasi.py."
+
+LAYAR:
+  Dialog error muncul. Tutup dialog.
+
+[JEDA]
+
+
+══════════════════════════════════════════════════════════════
+BAGIAN 8 — CATAT PANEN & TAMBAH BIAYA
+Durasi: ±60 detik
+══════════════════════════════════════════════════════════════
+
+LAYAR:
+  Klik salah satu baris yang statusnya masih "Tanam" di tabel
+  (baris yang baru ditambah tadi).
+
+NARASI:
+  "Sekarang kita coba catat panennya. Saya klik baris catatan
+   yang baru tadi, dan panel detail muncul di kanan bawah."
+
+LAYAR:
+  Panel Detail muncul dengan info catatan dan form Catat Panen.
+
+NARASI:
+  "Di panel ini terlihat ringkasan informasinya. Di bawahnya ada
+   form untuk mencatat panen. Saya isi tanggal panen, hasil panen
+   dalam kilogram, dan pendapatannya."
+
+LAYAR:
+  Isi form Catat Panen:
+  - Tgl Panen: 2026-12-15
+  - Hasil (kg): 1800
+  - Pendapatan: 11700000
+  Klik "✔ Catat Panen"
+
+NARASI:
+  "Klik Catat Panen. Status catatan berubah dari Tanam menjadi Panen,
+   dan kolom laba juga langsung dihitung otomatis."
+
+LAYAR:
+  Dialog sukses muncul, tabel diperbarui. Warna baris berubah.
+
+NARASI:
+  "Laba dihitung otomatis: pendapatan 11,7 juta dikurangi biaya 3 juta
+   sama dengan 8,7 juta rupiah."
+
+[JEDA]
+
+LAYAR:
+  Klik baris tadi lagi untuk memilihnya. Scroll ke bagian Tambah Biaya.
+
+NARASI:
+  "Ada juga fitur tambah biaya. Misal ada biaya pupuk susulan
+   yang belum dicatat sebelumnya."
+
+LAYAR:
+  Isi Jumlah: 500000, klik "➕ Tambah Biaya"
+
+NARASI:
+  "Saya tambahkan 500 ribu. Biaya sekarang jadi 3,5 juta
+   dan labanya otomatis berkurang."
+
+[JEDA]
+
+
+══════════════════════════════════════════════════════════════
+BAGIAN 9 — HAPUS CATATAN
+Durasi: ±20 detik
+══════════════════════════════════════════════════════════════
+
+LAYAR:
+  Pastikan baris yang tadi masih terpilih. Scroll ke tombol "🗑 Hapus Catatan Ini".
+
+NARASI:
+  "Dan yang terakhir, tombol hapus. Kalau ada catatan yang salah input,
+   bisa dihapus dari sini. Aplikasi akan minta konfirmasi dulu sebelum
+   benar-benar menghapus."
+
+LAYAR:
+  Klik "🗑 Hapus Catatan Ini" — muncul dialog konfirmasi Yes/No.
+  Klik "Yes".
+
+NARASI:
+  "Klik Ya, catatan dihapus dan tabel kembali ke kondisi semula."
+
+LAYAR:
+  Tabel diperbarui, baris yang dihapus sudah hilang.
+
+[JEDA]
+
+
+══════════════════════════════════════════════════════════════
+BAGIAN 10 — UNIT TESTING
+Durasi: ±45 detik
+══════════════════════════════════════════════════════════════
+
+LAYAR:
+  Pindah ke terminal. Pastikan masih di folder proyek.
+
+NARASI:
+  "Terakhir, kita lihat bukti unit testing-nya. Saya jalankan perintah
+   python3 tes_sawah.py di terminal."
+
+LAYAR:
+  Ketik dan jalankan:  python3 tes_sawah.py
+  Tunggu output muncul.
+
+NARASI:
+  "File pengujiannya ada di tes_sawah.py dan isinya dua class test.
+   Class pertama, TestPengolahanData, menguji tambah data,
+   validasi, panen, dan hapus.
+   Class kedua, TestSearchSortFile, menguji Linear Search, Binary Search,
+   Insertion Sort, filter, dan persistensi file.
+   
+   Total ada 16 fungsi uji."
+
+LAYAR:
+  Output terminal sudah muncul penuh. Scroll perlahan agar semua test terlihat.
+  Berhenti di baris terakhir yang menampilkan:
+  "Ran 16 tests in 0.011s — OK"
+
+NARASI:
+  "Hasilnya, semua 16 test lulus. Tidak ada yang gagal.
+   Pengujian ini berjalan di file sementara, jadi tidak mengubah
+   data sawah yang asli."
+
+[JEDA]
+
+
+══════════════════════════════════════════════════════════════
+BAGIAN 11 — PENUTUP
+Durasi: ±30 detik
+══════════════════════════════════════════════════════════════
+
+LAYAR:
+  Kembali ke window aplikasi oryzaSativa yang terbuka.
+
+NARASI:
+  "Jadi itu tadi demonstrasi aplikasi oryzaSativa yang saya buat
+   untuk UAS Pemrograman Terstruktur ini.
+
+   Aplikasinya sudah memenuhi semua ketentuan teknis yang ada,
+   mulai dari tampilan GUI, algoritma searching dan sorting,
+   file handling dengan semua mode yang diminta,
+   sampai unit testing dengan 16 test case.
+
+   Kodenya juga sudah dipisah ke dalam modul yang rapi,
+   lengkap dengan komentar dan dokumentasi di setiap fungsi dan class-nya.
+
+   Terima kasih sudah menonton. Link repositori GitHub dan kode lengkapnya
+   sudah tersedia di deskripsi video ini."
+
+LAYAR:
+  Tampilkan window aplikasi sebagai penutup. Fade out atau cut.
+
+══════════════════════════════════════════════════════════════
+SELESAI — Total durasi perkiraan: ±7 menit
+══════════════════════════════════════════════════════════════
+
+
+# ============================================================
+#  TIPS REKAMAN VIDEO
+# ============================================================
+#
+#  1. Resolusi: minimal 1280×720 (HD). Lebih baik 1920×1080.
+#  2. Zoom in ke area yang sedang dijelaskan agar teks terbaca.
+#  3. Pastikan terminal dan aplikasi ukurannya tidak terlalu kecil.
+#  4. Bicara santai tapi jelas, jangan terlalu terburu-buru.
+#  5. Kalau salah ucap, cukup jeda sebentar dan ulangi kalimatnya —
+#     bisa dipotong di editing.
+#  6. Tools rekam yang bisa dipakai:
+#       - OBS Studio (gratis, Windows/Mac/Linux)
+#       - QuickTime Player (Mac, bawaan sistem)
+#       - Loom (gratis, langsung upload ke cloud)
+#  7. Upload ke YouTube sebagai Unlisted agar hanya yang punya link
+#     yang bisa menonton.
+# ============================================================
